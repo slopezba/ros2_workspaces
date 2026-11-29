@@ -33,11 +33,46 @@ Traer los cambios de las ramas (desde `cirtesub_ws`):
 vcs pull src
 ```
 
-Fijar los commits actuales, después de hacer push en cada paquete:
+Fijar los commits actuales, después de hacer push en cada paquete (conserva la
+cabecera y comprueba que cada commit está en el remoto):
 
 ```bash
-vcs export --exact src > ../ros2_workspaces/cirtesub_sim/cirtesub_sim.lock.repos
+python3 ros2_workspaces/tools/update_lock.py
 ```
 
-`vcs export` incluye todos los repositorios que haya en `src`: úsalo en un workspace
-creado con este `.repos`. Después haz commit y push en `ros2_workspaces`.
+Después haz commit y push en `ros2_workspaces`.
+
+## Reglas de trabajo, compilación y pruebas largas
+
+Las reglas de commit, push y pull están en [CLAUDE.md](CLAUDE.md). En un equipo nuevo,
+crea `<workspace>/CLAUDE.md` con una línea `@<ruta a ros2_workspaces>/CLAUDE.md` y un
+perfil `machines/<hostname>.yaml` (copia `machines/salva-MSI.yaml` y ajústalo).
+
+Compilar con los límites del equipo (`--dry-run` solo muestra el comando):
+
+```bash
+python3 tools/build.py
+```
+
+Preparar una prueba: copiar `experiments/TEMPLATE` a `experiments/<nombre>`, editar
+`experiment.yaml` (el campo `name` debe cambiarse) y lanzar:
+
+```bash
+python3 tools/run_experiment.py start experiments/<nombre> --dry-run
+```
+
+```bash
+python3 tools/run_experiment.py start experiments/<nombre>
+```
+
+```bash
+python3 tools/run_experiment.py status
+```
+
+```bash
+python3 tools/run_experiment.py stop <nombre>
+```
+
+Cada entorno usa su propio `ROS_DOMAIN_ID` (desde 20) y solo la red local. Para ver sus
+topics desde otra terminal: `export ROS_DOMAIN_ID=20 ROS_LOCALHOST_ONLY=1`.
+Los datos quedan en `~/experiments_data/`.

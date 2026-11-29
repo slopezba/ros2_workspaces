@@ -1,0 +1,24 @@
+name: template                # same as the folder name
+objective: ""
+tag: ""                       # test/YYYY-MM-DD-NN used for the run
+success_criteria: []
+envs: 1                       # limited by max_envs of the machine profile
+duration_min: 5
+base_domain_id: 20            # env i uses base_domain_id + i
+env_start_gap_s: 20
+processes:                    # one tmux window each, in every environment
+  - name: sim
+    command: ros2 launch cirtesub_stonefish cirtesub_cirtesu.launch.py
+  - name: bringup
+    delay_s: 10
+    command: ros2 launch sura_bringup sura_bringup.launch.py robot_namespace:=cirtesub
+record:                       # rosbag per environment; remove to disable
+  delay_s: 20
+  topics:
+    - /tf
+    - /tf_static
+    - /diagnostics
+    - /cirtesub/joint_states
+    - /cirtesub/alpha/desired_joint_states
+    - /cirtesub/navigator/navigation
+    - /cirtesub/stonefish/odometry

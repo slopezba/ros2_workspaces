@@ -1,0 +1,16 @@
+# Desarrollo y pruebas cortas. 16 hilos, 15 GiB de RAM, RTX 3060 Laptop 6 GB.
+workspace: ~/cirtesub_simulation
+ros_setup: /opt/ros/humble/setup.bash
+rmw: rmw_cyclonedds_cpp
+display: ":1"
+build:
+  max_parallel_workers: 2
+  max_make_jobs: 3
+reserve:            # libre que debe quedar siempre
+  ram_gb: 3
+  vram_gb: 1
+  disk_gb: 30
+per_env:            # estimación sin medir; ajustar tras la primera prueba
+  ram_gb: 2.5
+  vram_gb: 1.5
+max_envs: 1
