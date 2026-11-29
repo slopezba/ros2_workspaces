@@ -1,0 +1,86 @@
+# Commits exactos de cirtesub_sim.repos. Regenerar según README.md
+repositories:
+  alpha:
+    type: git
+    url: https://github.com/slopezba/alpha.git
+    version: 7a1d12a2c1f2d77a701485e1a99b2d8b9035b4bc
+  bluerov_stonefish:
+    type: git
+    url: https://github.com/inesperez03/bluerov_stonefish.git
+    version: 325485498e34dd68abc1518a785daa9d7936f197
+  cirtesub_description:
+    type: git
+    url: https://github.com/inesperez03/cirtesub_description.git
+    version: 545a20a053712da2e288655b91f94a732e699df0
+  cirtesub_stonefish:
+    type: git
+    url: https://github.com/inesperez03/cirtesub_stonefish.git
+    version: 6c9f09688a64f944f7be836beeffe9e8d9cb3c93
+  cirtesu_tank_aruco_localization:
+    type: git
+    url: https://github.com/slopezba/cirtesu_tank_aruco_localization.git
+    version: e9a570ca6be6df741c53c2897196c7fad45a83c7
+  net_stonefish:
+    type: git
+    url: https://github.com/slopezba/net_stonefish.git
+    version: dba4d6ee6b2e905db74f76d8bebdcfcd4c751d50
+  stonefish_ros2:
+    type: git
+    url: https://github.com/slopezba/stonefish_ros2.git
+    version: e558c7ec27eeddcc9235b4abde9023c2a29fc738
+  sura_bringup:
+    type: git
+    url: https://github.com/slopezba/sura_bringup.git
+    version: 3ac5ba6b83c35be3ede77fde91fe9cf47fe17030
+  sura_cameras:
+    type: git
+    url: https://github.com/slopezba/sura_cameras.git
+    version: 40847949de0ff95294e8e5608fd5cb810e911ec8
+  sura_controllers:
+    type: git
+    url: https://github.com/slopezba/sura_controllers.git
+    version: 1ec2d6012605f66971dd95c6c9ee0450576e3334
+  sura_diagnostics:
+    type: git
+    url: https://github.com/slopezba/sura_diagnostics.git
+    version: a14ef7d7dcda67dbccaa6a365a8d1f9fe17f2d00
+  sura_hardware_interface:
+    type: git
+    url: https://github.com/inesperez03/sura_hardware_interface.git
+    version: a2fcc5d8e1fa9c328c426266d249add627e1d20e
+  sura_imu:
+    type: git
+    url: https://github.com/inesperez03/sura_imu.git
+    version: 1d7865b9e256b5b42299de3191dc8a49c30ec77f
+  sura_localization:
+    type: git
+    url: https://github.com/slopezba/sura_localization.git
+    version: f94e2bcdcc8f981dc651360448c43be08df5b295
+  sura_manipulation_actions:
+    type: git
+    url: https://github.com/slopezba/sura_manipulation_actions.git
+    version: 6bf7fdab7327613080fdfe17b32ac858740ad684
+  sura_msgs:
+    type: git
+    url: https://github.com/inesperez03/sura_msgs.git
+    version: 3690b86ea3de9a9ac246aa6b6a59f7e4cc3ca89d
+  sura_navigator:
+    type: git
+    url: https://github.com/slopezba/sura_navigator.git
+    version: 97eadbb79adf67d15c6ba73a06503e34cb4dbe6f
+  sura_sensors:
+    type: git
+    url: https://github.com/inesperez03/sura_sensors.git
+    version: 2487bd60fe91f5676e85fadfcce9340dc3a0a8dc
+  sura_teleop:
+    type: git
+    url: https://github.com/slopezba/sura_teleop.git
+    version: 827e056bc1e148eed2d0692a13cf3f62b0007394
+  task_priority_kinematic_control:
+    type: git
+    url: https://github.com/slopezba/task_priority_kinematic_control.git
+    version: b4bd98d18f94c88d43dc106fdce7f27ea781ff4f
+  task_priority_kinematic_control_rqt:
+    type: git
+    url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
+    version: eec5ee9059b31528721a505cdbad281e19450c91

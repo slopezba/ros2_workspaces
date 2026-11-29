@@ -1,0 +1,86 @@
+# Simulación CIRTESUB para manipulación (sigue ramas). Ver README.md
+repositories:
+  alpha:
+    type: git
+    url: https://github.com/slopezba/alpha.git
+    version: cirtesub_simulation
+  bluerov_stonefish:
+    type: git
+    url: https://github.com/inesperez03/bluerov_stonefish.git
+    version: main
+  cirtesub_description:
+    type: git
+    url: https://github.com/inesperez03/cirtesub_description.git
+    version: sim
+  cirtesub_stonefish:
+    type: git
+    url: https://github.com/inesperez03/cirtesub_stonefish.git
+    version: main
+  cirtesu_tank_aruco_localization:
+    type: git
+    url: https://github.com/slopezba/cirtesu_tank_aruco_localization.git
+    version: cirtesub_simulation
+  net_stonefish:
+    type: git
+    url: https://github.com/slopezba/net_stonefish.git
+    version: cirtesub_simulation
+  stonefish_ros2:
+    type: git
+    url: https://github.com/slopezba/stonefish_ros2.git
+    version: cirtesub_simulation
+  sura_bringup:
+    type: git
+    url: https://github.com/slopezba/sura_bringup.git
+    version: cirtesub_simulation
+  sura_cameras:
+    type: git
+    url: https://github.com/slopezba/sura_cameras.git
+    version: cirtesub_simulation
+  sura_controllers:
+    type: git
+    url: https://github.com/slopezba/sura_controllers.git
+    version: cirtesub_simulation
+  sura_diagnostics:
+    type: git
+    url: https://github.com/slopezba/sura_diagnostics.git
+    version: cirtesub_simulation
+  sura_hardware_interface:
+    type: git
+    url: https://github.com/inesperez03/sura_hardware_interface.git
+    version: cirtesub_simulation
+  sura_imu:
+    type: git
+    url: https://github.com/inesperez03/sura_imu.git
+    version: cirtesub_simulation
+  sura_localization:
+    type: git
+    url: https://github.com/slopezba/sura_localization.git
+    version: cirtesub_simulation
+  sura_manipulation_actions:
+    type: git
+    url: https://github.com/slopezba/sura_manipulation_actions.git
+    version: main
+  sura_msgs:
+    type: git
+    url: https://github.com/inesperez03/sura_msgs.git
+    version: cirtesub_simulation
+  sura_navigator:
+    type: git
+    url: https://github.com/slopezba/sura_navigator.git
+    version: cirtesub_simulation
+  sura_sensors:
+    type: git
+    url: https://github.com/inesperez03/sura_sensors.git
+    version: cirtesub_simulation
+  sura_teleop:
+    type: git
+    url: https://github.com/slopezba/sura_teleop.git
+    version: cirtesub_simulation
+  task_priority_kinematic_control:
+    type: git
+    url: https://github.com/slopezba/task_priority_kinematic_control.git
+    version: main
+  task_priority_kinematic_control_rqt:
+    type: git
+    url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
+    version: main
