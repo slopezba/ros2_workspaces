@@ -45,6 +45,12 @@ Todo lo de «push» y después actualizar `cirtesu-MS7E06` por Remote Control:
 - Empezar con 1 entorno, medir y subir. Antes de una prueba larga, un humo corto con el mismo tag.
 - Grabar cámaras solo si la prueba lo necesita.
 
+## Pruebas de depuración
+- Bags, CSV, logs y scripts de una depuración van en `/tmp/cirtesub_debug/<nombre>/`
+  (se borra solo al reiniciar el equipo). No dejarlos en el workspace ni en `~/experiments_data/`.
+- Los comandos de grabación que se le den al usuario deben crear esa carpeta y guardar ahí.
+- Solo se conservan fuera de `/tmp` si el usuario lo pide o si son de una prueba larga.
+
 ## Repos sin permiso
 `bluerov_stonefish` (de inesperez03) no admite push y apenas se usa. Si hay que tocarlo,
 avisar para que el usuario pida acceso; mientras tanto, solo commit local.
