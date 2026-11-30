@@ -84,3 +84,7 @@ repositories:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
     version: main
+  task_priority_kinematic_control_web:
+    type: git
+    url: https://github.com/sura-framework/task_priority_kinematic_control_web.git
+    version: main
