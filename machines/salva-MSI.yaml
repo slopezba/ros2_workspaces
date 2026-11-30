@@ -7,7 +7,7 @@ build:
   max_parallel_workers: 2
   max_make_jobs: 3
 reserve:            # libre que debe quedar siempre
-  ram_gb: 3
+  ram_gb: 2
   vram_gb: 1
   disk_gb: 30
 per_env:            # estimación sin medir; ajustar tras la primera prueba
