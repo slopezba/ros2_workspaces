@@ -1,0 +1,16 @@
+# CIRTESU lab PC. 32 threads, 62 GiB RAM, RTX 4090 24 GB. No graphical session (headless: stonefish_*_nogpu).
+workspace: ~/Documents/claude-remote/cirtesub_simulation
+ros_setup: /opt/ros/humble/setup.bash
+rmw: rmw_cyclonedds_cpp
+display: ""        # no X session; the replica uses the headless simulator
+build:
+  max_parallel_workers: 6
+  max_make_jobs: 4
+reserve:            # free space that must always remain
+  ram_gb: 6
+  vram_gb: 2
+  disk_gb: 50
+per_env:            # estimate without measurement; adjust after the first test
+  ram_gb: 2.5
+  vram_gb: 1.5
+max_envs: 4
