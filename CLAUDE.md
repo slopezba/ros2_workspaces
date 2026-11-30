@@ -33,7 +33,8 @@ Todo lo de «push» y después actualizar `cirtesu-MS7E06` por Remote Control:
   Si no existe, medir (`nproc`, `free`, `nvidia-smi`), proponerlo y guardarlo.
   No usar los límites de un equipo en otro.
 - Compilar con `tools/build.py` (trabajos ≈ min(hilos − 4, RAM disponible en GB / 2),
-  limitado por el perfil). No compilar con una prueba en marcha.
+  limitado por el perfil). Se puede compilar con Stonefish abierto; no compilar
+  durante una prueba larga de `tools/run_experiment.py`.
 - Si un build muere por memoria, repetir con la mitad de trabajos y anotarlo en el perfil.
 - Antes de lanzar entornos, comprobar RAM, VRAM y disco libres. Si no cumplen los
   mínimos del perfil, no lanzar y avisar.

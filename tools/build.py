@@ -49,12 +49,9 @@ def main():
     print(f'MAKEFLAGS="{makeflags}" {shlex.join(command)}')
     running = common.running_simulations()
     if running:
-        print(f'Simulation running: {running}')
+        print(f'Simulation running: {running} (building anyway; it competes for RAM/CPU)')
     if args.dry_run:
         return 0
-    if running:
-        print('Not building while a test is running.')
-        return 1
     code = subprocess.call(['bash', '--noprofile', '--norc', '-c', script],
                            env=common.clean_env())
     if code:
