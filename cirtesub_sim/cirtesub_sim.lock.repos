@@ -15,15 +15,15 @@ repositories:
   cirtesub_description:
     type: git
     url: https://github.com/inesperez03/cirtesub_description.git
-    version: ada3542ac5769b435369c42178ac8f61dc71a9a1
+    version: e3c432b0471272b3eb4efae7e16ae1f48d91b10f
   cirtesub_stonefish:
     type: git
     url: https://github.com/inesperez03/cirtesub_stonefish.git
-    version: 162a20f1817205c844678e69b5c65853a195d5a6
+    version: 31899c3559c4df852f7d77c8362f187ed66ef4cd
   net_stonefish:
     type: git
     url: https://github.com/slopezba/net_stonefish.git
-    version: c7b25a1ee5f9f7e805d71f97e3f8537f640ef228
+    version: c1aed12c3af08b9818530a864def9fab2f253b32
   stonefish_ros2:
     type: git
     url: https://github.com/slopezba/stonefish_ros2.git
@@ -59,7 +59,7 @@ repositories:
   sura_manipulation_actions:
     type: git
     url: https://github.com/slopezba/sura_manipulation_actions.git
-    version: 3398fb51169313867be66c3b27e1ae6608cc73af
+    version: 44ed7f47896585bfe3ee8ee9bc7d0603e64d9fc2
   sura_msgs:
     type: git
     url: https://github.com/inesperez03/sura_msgs.git
@@ -79,12 +79,12 @@ repositories:
   task_priority_kinematic_control:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control.git
-    version: 1b11259eb4858323114806cf9a9847a98cfe8690
+    version: 251d6c38c5d072dd319f631ae8fb08321992c15a
   task_priority_kinematic_control_rqt:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
-    version: eec5ee9059b31528721a505cdbad281e19450c91
+    version: 9532a57c39b7f567726e0752ded77b964e212c26
   task_priority_kinematic_control_web:
     type: git
     url: https://github.com/sura-framework/task_priority_kinematic_control_web.git
-    version: c4784417c77b07c5cf4f7545141189ddfcf33eab
+    version: 2d33aac4737caa72e559daf02cb34bfc18b9033f
