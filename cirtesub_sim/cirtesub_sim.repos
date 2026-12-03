@@ -88,3 +88,15 @@ repositories:
     type: git
     url: https://github.com/sura-framework/task_priority_kinematic_control_web.git
     version: main
+  bravo:
+    type: git
+    url: https://github.com/sura-framework/bravo.git
+    version: main
+  girona500_description:
+    type: git
+    url: https://github.com/slopezba/girona500_description.git
+    version: dual_bravo
+  girona500_stonefish:
+    type: git
+    url: https://github.com/inesperez03/girona500_stonefish.git
+    version: dual_bravo
