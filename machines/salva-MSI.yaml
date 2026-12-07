@@ -5,7 +5,7 @@ rmw: rmw_cyclonedds_cpp
 display: ":1"
 build:
   max_parallel_workers: 2
-  max_make_jobs: 3
+  max_make_jobs: 4
 reserve:            # libre que debe quedar siempre
   ram_gb: 2
   vram_gb: 1
