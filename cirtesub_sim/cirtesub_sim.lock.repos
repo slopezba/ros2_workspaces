@@ -43,7 +43,7 @@ repositories:
   sura_bringup:
     type: git
     url: https://github.com/slopezba/sura_bringup.git
-    version: ed1e9c55171f9b36d5d21d11b7912ec82f77b1dd
+    version: fb69fec9a15f2780d2455733bd7f765aa724d3d3
   sura_cameras:
     type: git
     url: https://github.com/slopezba/sura_cameras.git
@@ -71,7 +71,7 @@ repositories:
   sura_manipulation_actions:
     type: git
     url: https://github.com/slopezba/sura_manipulation_actions.git
-    version: 918c7a141603f93930fc1c80c668e2e8df663d43
+    version: f9bc80879a342316a1ed3f2a914f7ae688035962
   sura_msgs:
     type: git
     url: https://github.com/inesperez03/sura_msgs.git
