@@ -20,6 +20,10 @@ repositories:
     type: git
     url: https://github.com/slopezba/cirtesu_tank_aruco_localization.git
     version: cirtesub_simulation
+  g1man:
+    type: git
+    url: https://github.com/slopezba/g1man.git
+    version: ros2_control
   net_stonefish:
     type: git
     url: https://github.com/slopezba/net_stonefish.git
