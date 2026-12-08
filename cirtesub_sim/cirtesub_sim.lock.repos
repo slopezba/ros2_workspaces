@@ -71,7 +71,7 @@ repositories:
   sura_manipulation_actions:
     type: git
     url: https://github.com/slopezba/sura_manipulation_actions.git
-    version: 76a28723ce821a8f81fb87803b3494eb3b6ff2d5
+    version: 8413f0440a79546a6a985b2130806fd079e124cc
   sura_msgs:
     type: git
     url: https://github.com/inesperez03/sura_msgs.git
