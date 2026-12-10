@@ -24,14 +24,18 @@ repositories:
     type: git
     url: https://github.com/inesperez03/cirtesub_stonefish.git
     version: 31899c3559c4df852f7d77c8362f187ed66ef4cd
+  g1man:
+    type: git
+    url: git@github.com:slopezba/g1man.git
+    version: 998da099c6e36de5257a01e419eb67f33aa3f99f
   girona500_description:
     type: git
-    url: https://github.com/sura-framework/girona500_description.git
-    version: 2709b86b835092c26ad1d23aa1dc00c7d935e3df
+    url: https://github.com/slopezba/girona500_description.git
+    version: 3686d67c37197459d9ba8d7de6f5896d1bf90b7c
   girona500_stonefish:
     type: git
     url: https://github.com/inesperez03/girona500_stonefish.git
-    version: 5ab1f5814a8fb3ec28b42b7b6bc7ee916fb9f13d
+    version: 3d26f9c4fe3474ac46d09f90b6eceb64e6c33439
   net_stonefish:
     type: git
     url: https://github.com/slopezba/net_stonefish.git
@@ -71,7 +75,7 @@ repositories:
   sura_manipulation_actions:
     type: git
     url: https://github.com/slopezba/sura_manipulation_actions.git
-    version: 471642daaa39cf0e03d9dd0e504db2891ef487bd
+    version: afbc5d04ec2ce5013aa1ec3be4ed464c4f144ecb
   sura_msgs:
     type: git
     url: https://github.com/inesperez03/sura_msgs.git
@@ -87,11 +91,11 @@ repositories:
   sura_teleop:
     type: git
     url: https://github.com/slopezba/sura_teleop.git
-    version: edfb8ea1cdb4b0d708d6436008b84f837d581c98
+    version: f9a4c6d614174944bdb3c1887d545d6f3b026901
   task_priority_kinematic_control:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control.git
-    version: 282fbb5528afc6da570b2d1624d4e725e6c0cc71
+    version: 0f6919726e0fc083f3c78c41c9332f4c4b2be92f
   task_priority_kinematic_control_rqt:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
