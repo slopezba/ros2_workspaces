@@ -23,7 +23,7 @@ repositories:
   g1man:
     type: git
     url: https://github.com/slopezba/g1man.git
-    version: ros2_control
+    version: main
   net_stonefish:
     type: git
     url: https://github.com/slopezba/net_stonefish.git

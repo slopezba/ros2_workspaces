@@ -30,7 +30,7 @@ repositories:
     version: 81652ad3fa6eae529490f1876f75e80041a3491c
   girona500_description:
     type: git
-    url: https://github.com/slopezba/girona500_description.git
+    url: https://github.com/sura-framework/girona500_description.git
     version: 39a6658fc04f46982ffa0931ab0017c02ced11ff
   girona500_stonefish:
     type: git
