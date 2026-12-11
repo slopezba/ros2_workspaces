@@ -4,13 +4,13 @@ Repetir la trayectoria cartesiana del brazo derecho del Girona500 que se estaba 
 en `salva-MSI` el 2026-12-11, desplazando el objetivo en z.
 
 ## Estado inicial (`start_state.yaml`, capturado con `capture_state.py`)
-- Vehículo (NED, `world_ned`): x 0.494, y −1.452, z 0.666; yaw 0.539 rad (roll/pitch ≈ 0).
+- Vehículo (NED, `world_ned`): x 0.261, y −1.469, z 0.831; yaw 0.357 rad (roll/pitch ≈ 0).
 - Brazos: posiciones de `girona500/bravo_left/*` y `girona500/bravo_right/*` en
   `topics./girona500/joint_states`.
 - Tareas activas: joint_limits, self_collision_avoidance, stabilize_limits, stabilize,
   right_pose, left_pose, base_pose, robot_nominal.
 - Plan: acción `/girona500/manipulation/plan_cartesian_trajectory`, brazo `bravo_right`,
-  objetivo en `world_ned` (1.567, −1.408, 1.343); trayectoria deseada de 52 poses en
+  objetivo en `world_ned` (1.567, −1.408, 1.259); trayectoria deseada de 44 poses en
   `topics./girona500/cartesian_planner/desired_path`.
 
 ## Procedimiento
