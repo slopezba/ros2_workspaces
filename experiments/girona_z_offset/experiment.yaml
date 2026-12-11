@@ -1,0 +1,42 @@
+name: girona_z_offset
+objective: "Repeat the right-arm Cartesian plan captured in start_state.yaml from the same vehicle pose and arm posture, shifting the target in z by each offset in z_offsets_m"
+tag: ""                       # test/YYYY-MM-DD-NN used for the run
+success_criteria:
+  - "Plan found and executed for every offset"
+  - "Final tool position error < 2 cm and orientation error < 3 deg"
+  - "No self-collision or joint-limit violation; vehicle drift < 5 cm during execution"
+envs: 1
+duration_min: 30
+base_domain_id: 20
+env_start_gap_s: 20
+# Test plan (see PLAN.md)
+start_state: start_state.yaml
+arm: bravo_right
+target_frame: world_ned
+target_pose:                  # /girona500/manipulation/planning_targets/cartesian/state at capture time
+  position: {x: 1.56713402271, y: -1.40792906284, z: 1.34348475933}
+  orientation: {x: 0.6322816191011649, y: 0.3256828577950849, z: -0.6431780041221676, w: 0.2836770792620739}
+z_offsets_m: [-0.10, -0.05, 0.0, 0.05, 0.10]   # NED: + is deeper
+repetitions: 3
+processes:
+  - name: sim
+    command: ros2 launch girona500_stonefish girona500_cirtesu_zip_tie_pbd.launch.py variant:=single arms:=dual headless:=true
+  - name: bringup
+    delay_s: 10
+    command: ros2 launch sura_bringup sura_bringup.launch.py robot_namespace:=girona500
+  - name: manipulation
+    delay_s: 20
+    command: ros2 launch sura_manipulation_actions manipulation_actions.launch.py robot_namespace:=girona500 execution_backend:=controller zip_tie_tip_offset:=true
+record:
+  delay_s: 25
+  topics:
+    - /tf
+    - /tf_static
+    - /girona500/joint_states
+    - /girona500/bravo/joint_states
+    - /girona500/bravo/desired_joint_states
+    - /girona500/navigator/navigation
+    - /girona500/stonefish/odometry
+    - /girona500/cartesian_planner/desired_path
+    - /girona500/manipulation/planning_targets/cartesian/state
+    - /girona500/bravo/controller/task_priority/output

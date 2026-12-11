@@ -1,0 +1,1296 @@
+stamp: '2026-12-11T12:33:52'
+tasks:
+  task_ids:
+  - joint_limits
+  - self_collision_avoidance
+  - stabilize_limits
+  - stabilize
+  - right_pose
+  - left_pose
+  - base_pose
+  - base_pose_trajectory
+  - left_joint_trajectory
+  - right_joint_trajectory
+  - bimanual_joint_trajectory
+  - left_arm_nominal
+  - right_arm_nominal
+  - EndEffectors_Relative_pose
+  - Facing_max_distance
+  - Facing_pointing
+  - Facing_roll
+  - Facing_distance
+  - ee_plan_relative_pose
+  - base_yaw
+  - left_pose_limits
+  - right_pose_limits
+  - right_ee_position
+  - left_ee_position
+  - right_position_norm
+  - left_position_norm
+  - right_orientation_norm
+  - left_orientation_norm
+  - right_manipulability
+  - left_manipulability
+  - robot_nominal
+  enabled:
+  - joint_limits
+  - self_collision_avoidance
+  - stabilize_limits
+  - stabilize
+  - right_pose
+  - left_pose
+  - base_pose
+  - robot_nominal
+missing_topics:
+- /girona500/bravo/controller/task_priority/tasks/ee_plan_relative_pose/target
+- /girona500/bravo/controller/task_priority/tasks/EndEffectors_Relative_pose/target
+- /girona500/bravo/controller/task_priority/tasks/base_pose/target
+- /girona500/bravo/controller/task_priority/tasks/left_pose/target
+- /girona500/bravo/controller/task_priority/tasks/right_pose/target
+topics:
+  /girona500/navigator/navigation:
+    position:
+      position:
+        x: 0.4942574883765464
+        y: -1.4518169043254805
+        z: 0.665904742150106
+      orientation:
+        x: -0.0040851058042890185
+        y: 0.009036305146121863
+        z: 0.26612964398462635
+        w: 0.963886232753892
+    altitude: 0.0
+    rpy:
+      x: -0.0030660905955672683
+      y: 0.01959552979743907
+      z: 0.5387483897677682
+    body_velocity:
+      linear:
+        x: 3.6510217902599933e-06
+        y: -4.622372870546122e-06
+        z: 8.160339839562554e-06
+      angular:
+        x: -1.6952944807417408e-06
+        y: 8.585132687609753e-06
+        z: -6.483635206566885e-06
+    body_acceleration:
+      linear:
+        x: -6.431358945956825e-07
+        y: -1.0124228851321047e-05
+        z: 8.189795482962098e-06
+      angular:
+        x: 4.152756736786453e-06
+        y: -4.733711560743377e-06
+        z: -4.316549878777064e-06
+    ned_velocity:
+      linear:
+        x: 5.629459136384612e-06
+        y: -1.9911060405573953e-06
+        z: 8.101365559675578e-06
+      angular:
+        x: -5.958854121785912e-06
+        y: 6.416894315704818e-06
+        z: -6.475459599787706e-06
+    ned_acceleration:
+      linear:
+        x: 4.767822491440745e-06
+        y: -8.915801607489785e-06
+        z: 8.231797708198375e-06
+      angular:
+        x: 5.926953113326261e-06
+        y: -1.98756465640856e-06
+        z: -4.382559760100039e-06
+  /girona500/stonefish/odometry:
+    header:
+      stamp:
+        sec: 1796988799
+        nanosec: 526757728
+      frame_id: world_ned
+    child_frame_id: girona500/dynamics
+    pose:
+      pose:
+        position:
+          x: 0.4942629894809323
+          y: -1.4518282629634434
+          z: 0.6659138573236021
+        orientation:
+          x: -0.0040788396654102945
+          y: 0.009037623969889389
+          z: 0.2661248972132402
+          w: 0.9638875574999426
+      covariance:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    twist:
+      twist:
+        linear:
+          x: -4.07555086356913e-06
+          y: 3.975979474552034e-06
+          z: -8.448463892468216e-06
+        angular:
+          x: -1.1570304418290294e-06
+          y: -6.6823937406807395e-06
+          z: 3.403376068126931e-06
+      covariance:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  /girona500/bravo/joint_states:
+    header:
+      stamp:
+        sec: 1796988802
+        nanosec: 20628588
+      frame_id: girona500
+    name:
+    - girona500/bravo_right/joint1
+    - girona500/bravo_right/joint2
+    - girona500/bravo_right/joint3
+    - girona500/bravo_right/joint4
+    - girona500/bravo_right/joint5
+    - girona500/bravo_right/joint6
+    - girona500/bravo_right/finger_large_joint
+    - girona500/bravo_right/finger_small_joint
+    position:
+    - -1.1240055856704376
+    - 0.5162755360884868
+    - -0.4848369106119187
+    - -0.8429134782786223
+    - -1.5036379524694294
+    - 1.5880870641620257
+    - 0.08200000092262576
+    - -0.08199999905313597
+    velocity:
+    - 7.097140555195904e-07
+    - -9.856343236672613e-06
+    - -1.1420951327945127e-05
+    - -1.5726456945696914e-06
+    - 1.4448590737941116e-05
+    - 2.719162279783387e-06
+    - 1.361946775721586e-09
+    - 1.3977262300246172e-09
+    effort:
+    - 0.011404745251976808
+    - -0.016715077453265035
+    - -0.004264957123444699
+    - -0.0016846938800433636
+    - 0.0038769476389234315
+    - -1.4856969900875476e-05
+    - -0.00013353665520467395
+    - -0.00010665107439667458
+  /girona500/joint_states:
+    header:
+      stamp:
+        sec: 1796988804
+        nanosec: 589357170
+      frame_id: ''
+    name:
+    - girona500/bravo_left/finger_large_joint
+    - girona500/bravo_left/joint6
+    - girona500/bravo_left/joint3
+    - girona500/bravo_left/joint2
+    - girona500/bravo_right/joint5
+    - girona500/bravo_left/joint4
+    - girona500/bravo_left/joint1
+    - girona500/bravo_right/joint3
+    - girona500/bravo_right/finger_large_joint
+    - girona500/bravo_right/joint1
+    - girona500/bravo_right/joint6
+    - girona500/bravo_left/joint5
+    - girona500/bravo_right/joint4
+    - girona500/bravo_right/joint2
+    position:
+    - 9.86822915008653e-14
+    - -1.0084924339075587
+    - -0.33864655750774963
+    - 1.4183704471027716
+    - -1.5035610537744357
+    - 2.0089818555084897
+    - 1.8798807572126222
+    - -0.48484566191355416
+    - 0.08199999978801115
+    - -1.1240043932390453
+    - 1.5880308846756697
+    - -1.9882577169825961
+    - -0.8429199667609674
+    - 0.5162677552807143
+    velocity:
+    - -2.3669976569051787e-13
+    - -0.0002459425741702429
+    - 8.908987849963431e-05
+    - 0.00011501596950499438
+    - -3.623690435217996e-05
+    - -0.0001634548451313312
+    - -7.032829156840905e-05
+    - 6.2370432596585165e-06
+    - 4.655328551646178e-10
+    - -2.788180212051046e-07
+    - 2.332372614880884e-05
+    - -6.016781440001546e-05
+    - 2.2386181947933867e-06
+    - 3.1700654707270302e-06
+    effort:
+    - -1.0552032612576144e-05
+    - -6.428133022681738e-07
+    - -0.0004522747451862531
+    - -2.36821225129238e-06
+    - 0.00025610617387871473
+    - 0.00038737937805338296
+    - 0.0005116035252406107
+    - -0.00017038925960827076
+    - -2.4535578254404426e-06
+    - -0.0020455677245598864
+    - 3.489006006594587e-06
+    - -0.0001036664250448773
+    - 0.0005066728336012743
+    - -0.002260621401442721
+  /girona500/cartesian_planner/desired_path:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: world_ned
+    poses:
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2133326989905224
+          y: -0.5022370002103936
+          z: 1.039539503289041
+        orientation:
+          x: 0.18014026777132827
+          y: 0.6875304227935948
+          z: -0.2201279086388407
+          w: 0.6681280607030551
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.220269979847767
+          y: -0.5199956681050918
+          z: 1.0454992141918051
+        orientation:
+          x: 0.19142883316499437
+          y: 0.6844705213563561
+          z: -0.23106065545357946
+          w: 0.6644291389821861
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.227207260705012
+          y: -0.53775433599979
+          z: 1.051458925094569
+        orientation:
+          x: 0.20266571245205484
+          y: 0.6812258117282594
+          z: -0.2419310155031026
+          w: 0.6605508202773749
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2341445415622565
+          y: -0.5555130038944881
+          z: 1.0574186359973328
+        orientation:
+          x: 0.21384787165622116
+          y: 0.6777971699863561
+          z: -0.2527360537719317
+          w: 0.6564941517411884
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.241081822419501
+          y: -0.5732716717891863
+          z: 1.0633783469000968
+        orientation:
+          x: 0.22497229157571924
+          y: 0.6741855218696778
+          z: -0.2634728528815789
+          w: 0.6522602286809476
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2480191032767456
+          y: -0.5910303396838845
+          z: 1.0693380578028606
+        orientation:
+          x: 0.23603596859847858
+          y: 0.6703918425292837
+          z: -0.2741385138782436
+          w: 0.6478501942629931
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2549563841339904
+          y: -0.6087890075785827
+          z: 1.0752977687056244
+        orientation:
+          x: 0.24703591551311366
+          y: 0.6664171562649717
+          z: -0.2847301570155361
+          w: 0.6432652392040272
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2618936649912351
+          y: -0.6265476754732808
+          z: 1.0812574796083885
+        orientation:
+          x: 0.2579691623154743
+          y: 0.6622625362487103
+          z: -0.29524492253201234
+          w: 0.6385066014496205
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2688309458484797
+          y: -0.644306343367979
+          z: 1.0872171905111523
+        orientation:
+          x: 0.2688327570105531
+          y: 0.657929104234885
+          z: -0.30567997142331493
+          w: 0.6335755658399621
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2757682267057242
+          y: -0.6620650112626771
+          z: 1.093176901413916
+        orientation:
+          x: 0.2796237664095289
+          y: 0.6534180302574214
+          z: -0.3160324862087102
+          w: 0.6284734637629519
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.282705507562969
+          y: -0.6798236791573753
+          z: 1.0991366123166801
+        orientation:
+          x: 0.2903392769217321
+          y: 0.6487305323138727
+          z: -0.32629967169181046
+          w: 0.6232016727947238
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2896427884202137
+          y: -0.6975823470520734
+          z: 1.105096323219444
+        orientation:
+          x: 0.3009763953413194
+          y: 0.64386787603656
+          z: -0.3364787557152842
+          w: 0.6177616163276972
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.2965800692774583
+          y: -0.7153410149467716
+          z: 1.1110560341222078
+        orientation:
+          x: 0.3115322496284445
+          y: 0.6388313743508489
+          z: -0.3465669899093414
+          w: 0.6121547631862589
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.303517350134703
+          y: -0.7330996828414698
+          z: 1.1170157450249718
+        orientation:
+          x: 0.3220039896847132
+          y: 0.6336223871206572
+          z: -0.3565616504337986
+          w: 0.6063826272301781
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3104546309919476
+          y: -0.7508583507361679
+          z: 1.1229754559277356
+        orientation:
+          x: 0.3323887881227152
+          y: 0.6282423207812893
+          z: -0.36646003871352095
+          w: 0.6004467669458615
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3173919118491924
+          y: -0.7686170186308661
+          z: 1.1289351668304994
+        orientation:
+          x: 0.3426838410294224
+          y: 0.6226926279596965
+          z: -0.37625948216704
+          w: 0.5943487850255602
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.324329192706437
+          y: -0.7863756865255642
+          z: 1.1348948777332635
+        orientation:
+          x: 0.35288636872325224
+          y: 0.6169748070822662
+          z: -0.38595733492815876
+          w: 0.5880903279346383
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3312664735636817
+          y: -0.8041343544202625
+          z: 1.1408545886360275
+        orientation:
+          x: 0.3629936165045841
+          y: 0.6110904019702426
+          z: -0.39555097856033616
+          w: 0.5816730854670266
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3382037544209262
+          y: -0.8218930223149605
+          z: 1.146814299538791
+        orientation:
+          x: 0.3730028553995344
+          y: 0.6050410014228933
+          z: -0.40503782276367206
+          w: 0.5750987902889736
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.345141035278171
+          y: -0.8396516902096588
+          z: 1.1527740104415551
+        orientation:
+          x: 0.38291138289678317
+          y: 0.5988282387885305
+          z: -0.41441530607429067
+          w: 0.5683692174712244
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3520783161354157
+          y: -0.857410358104357
+          z: 1.1587337213443192
+        orientation:
+          x: 0.39271652367725696
+          y: 0.5924537915235046
+          z: -0.42368089655594166
+          w: 0.561486184009747
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.35901559699266
+          y: -0.875169025999055
+          z: 1.164693432247083
+        orientation:
+          x: 0.4024156303364704
+          y: 0.5859193807392882
+          z: -0.43283209248362653
+          w: 0.5544515483351415
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3659528778499048
+          y: -0.8929276938937534
+          z: 1.1706531431498468
+        orientation:
+          x: 0.4120060840993278
+          y: 0.579226770737772
+          z: -0.44186642301906803
+          w: 0.5472672098108601
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3728901587071496
+          y: -0.9106863617884515
+          z: 1.1766128540526108
+        orientation:
+          x: 0.42148529552719943
+          y: 0.5723777685349029
+          z: -0.45078144887784205
+          w: 0.5399351082203755
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3798274395643941
+          y: -0.9284450296831496
+          z: 1.1825725649553747
+        orientation:
+          x: 0.43085070521707114
+          y: 0.5653742233727819
+          z: -0.4595747629879861
+          w: 0.5324572232434377
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3867647204216387
+          y: -0.9462036975778478
+          z: 1.1885322758581385
+        orientation:
+          x: 0.4400997844925914
+          y: 0.5582180262203726
+          z: -0.46824399113991666
+          w: 0.5248355739215547
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.3937020012788834
+          y: -0.963962365472546
+          z: 1.1944919867609025
+        orientation:
+          x: 0.4492300360868142
+          y: 0.5509111092629294
+          z: -0.47678679262746526
+          w: 0.5170722181128501
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4006392821361282
+          y: -0.9817210333672441
+          z: 1.2004516976636663
+        orientation:
+          x: 0.4582389948164683
+          y: 0.543455445380309
+          z: -0.48520086087987657
+          w: 0.5091692519364364
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.407576562993373
+          y: -0.9994797012619423
+          z: 1.2064114085664301
+        orientation:
+          x: 0.46712422824755834
+          y: 0.5358530476142856
+          z: -0.49348392408458364
+          w: 0.5011288092064612
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4145138438506175
+          y: -1.0172383691566405
+          z: 1.2123711194691942
+        orientation:
+          x: 0.47588333735212973
+          y: 0.5281059686250321
+          z: -0.5016337458006047
+          w: 0.4929530608559708
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.421451124707862
+          y: -1.0349970370513386
+          z: 1.218330830371958
+        orientation:
+          x: 0.48451395715600554
+          y: 0.5202163001368918
+          z: -0.5096481255623814
+          w: 0.48464421435075733
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4283884055651068
+          y: -1.0527557049460368
+          z: 1.224290541274722
+        orientation:
+          x: -0.49301375737733755
+          y: -0.5121861723736132
+          z: 0.5175248994739128
+          w: -0.47620451309333856
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4353256864223516
+          y: -1.070514372840735
+          z: 1.2302502521774858
+        orientation:
+          x: -0.501380443055784
+          y: -0.5040177534831852
+          z: 0.5252619407930071
+          w: -0.4676362358172348
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4422629672795961
+          y: -1.088273040735433
+          z: 1.2362099630802497
+        orientation:
+          x: -0.5096117551721532
+          y: -0.49571324895243324
+          z: 0.5328571605055084
+          w: -0.4589416959717075
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4492002481368407
+          y: -1.1060317086301312
+          z: 1.2421696739830137
+        orientation:
+          x: -0.5177054712583432
+          y: -0.48727490101153476
+          z: 0.5403085078893315
+          w: -0.45012324109712454
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4561375289940854
+          y: -1.1237903765248294
+          z: 1.2481293848857775
+        orientation:
+          x: -0.5256594059974111
+          y: -0.478704988028612
+          z: 0.5476139710681632
+          w: -0.44118325219111876
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4630748098513302
+          y: -1.1415490444195275
+          z: 1.2540890957885416
+        orientation:
+          x: -0.5334714118136127
+          y: -0.4700058238945704
+          z: 0.5547715775546699
+          w: -0.4321241430657165
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4700120907085747
+          y: -1.1593077123142257
+          z: 1.2600488066913054
+        orientation:
+          x: -0.541139379452251
+          y: -0.46117975739834294
+          z: 0.5617793947830736
+          w: -0.4229483596956037
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4769493715658193
+          y: -1.177066380208924
+          z: 1.2660085175940692
+        orientation:
+          x: -0.5486612385491799
+          y: -0.4522291715927137
+          z: 0.5686355306309476
+          w: -0.41365837955770757
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.483886652423064
+          y: -1.1948250481036222
+          z: 1.2719682284968332
+        orientation:
+          x: -0.5560349581898042
+          y: -0.4431564831508895
+          z: 0.5753381339300929
+          w: -0.40425671096227517
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4908239332803088
+          y: -1.2125837159983202
+          z: 1.277927939399597
+        orientation:
+          x: -0.5632585474574312
+          y: -0.43396414171399444
+          z: 0.5818853949663564
+          w: -0.39474589237562474
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.4977612141375534
+          y: -1.2303423838930183
+          z: 1.283887650302361
+        orientation:
+          x: -0.570330055970821
+          y: -0.42465462922966174
+          z: 0.5882755459682576
+          w: -0.38512849173475494
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.504698494994798
+          y: -1.2481010517877165
+          z: 1.2898473612051249
+        orientation:
+          x: -0.577247574410793
+          y: -0.41523045928190466
+          z: 0.5945068615842884
+          w: -0.37540710575399905
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.5116357758520427
+          y: -1.2658597196824148
+          z: 1.2958070721078887
+        orientation:
+          x: -0.5840092350357452
+          y: -0.4056941764124442
+          z: 0.6005776593487625
+          w: -0.36558435922390603
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.5185730567092872
+          y: -1.283618387577113
+          z: 1.3017667830106527
+        orientation:
+          x: -0.5906132121859479
+          y: -0.396048355433679
+          z: 0.6064863001360826
+          w: -0.35566290430254405
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.525510337566532
+          y: -1.3013770554718112
+          z: 1.3077264939134166
+        orientation:
+          x: -0.5970577227764733
+          y: -0.3862956007334802
+          z: 0.6122311886033085
+          w: -0.3456454197994124
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.5324476184237767
+          y: -1.3191357233665093
+          z: 1.3136862048161804
+        orientation:
+          x: -0.6033410267786339
+          y: -0.37643854557200446
+          z: 0.6178107736209008
+          w: -0.335534610452159
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.539384899281021
+          y: -1.3368943912612075
+          z: 1.3196459157189442
+        orientation:
+          x: -0.6094614276897914
+          y: -0.36647985137070793
+          z: 0.6232235486915295
+          w: -0.3253332061962965
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.5463221801382658
+          y: -1.3546530591559054
+          z: 1.3256056266217082
+        orientation:
+          x: -0.615417272991416
+          y: -0.3564222069937578
+          z: 0.628468052356831
+          w: -0.31504396142811497
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.5532594609955106
+          y: -1.3724117270506038
+          z: 1.331565337524472
+        orientation:
+          x: -0.6212069545952689
+          y: -0.3462683280220357
+          z: 0.6335428685920031
+          w: -0.30466965426099046
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.5601967418527551
+          y: -1.390170394945302
+          z: 1.3375250484272359
+        orientation:
+          x: -0.6268289092775887
+          y: -0.33602095601992504
+          z: 0.6384466271881355
+          w: -0.2942130857752898
+    - header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.56713402271
+          y: -1.40792906284
+          z: 1.34348475933
+        orientation:
+          x: -0.6322816191011649
+          y: -0.3256828577950849
+          z: 0.6431780041221676
+          w: -0.28367707926207386
+  /girona500/cartesian_planner/path:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: world_ned
+    poses: []
+  /girona500/cartesian_planner/base_path:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: world_ned
+    poses: []
+  /girona500/cartesian_planner/joint_trajectory:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: world_ned
+    joint_names: []
+    points: []
+  /girona500/manipulation/planning_targets/bimanual/state:
+    bimanual: true
+    server_id: 684a2bd1a6854e3cbf4d8118ec9787dc
+    revision: 2
+    marker_namespace: /girona500/manipulation/bimanual_cartesian_goal_markers
+    frame_id: girona500/base_link
+    arm_names:
+    - bravo_left
+    - bravo_right
+    tool_frames:
+    - girona500/bravo_left/tool
+    - girona500/bravo_right/tool
+    tool_poses:
+    - position:
+        x: 1.2578951173078783
+        y: -0.22593193368616502
+        z: 0.31588659965801835
+      orientation:
+        x: 0.4887109925090246
+        y: 0.5714270917386441
+        z: 0.5420920551403385
+        w: 0.37519174881876544
+    - position:
+        x: 1.0409825336555176
+        y: 0.6436647824161034
+        z: 0.40692984305586827
+      orientation:
+        x: -0.7609570540814563
+        y: 0.6085671972435003
+        z: -0.0961938096762469
+        w: 0.20331522142434916
+    target_pose:
+      header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: girona500/base_link
+      pose:
+        position:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+        orientation:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+          w: 1.0
+    left_pointing_axis:
+      x: 1.0
+      y: 0.0
+      z: 0.0
+    right_pointing_axis:
+      x: 1.0
+      y: 0.0
+      z: 0.0
+    roll_angle: -2.1456428487196257
+    distance: 0.9008542555657889
+    visible: true
+    locked: false
+    owner_id: ''
+    action_name: ''
+    goal_id:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    status: Facing planning target
+  /girona500/manipulation/planning_targets/cartesian/state:
+    bimanual: false
+    server_id: 4d6594c5fe0f47f4ab2fdd637d6b04cc
+    revision: 309
+    marker_namespace: /girona500/manipulation/cartesian_goal_markers
+    frame_id: world_ned
+    arm_names:
+    - bravo_right
+    tool_frames:
+    - girona500/bravo_right/tool
+    tool_poses:
+    - position:
+        x: 1.56713402271
+        y: -1.40792906284
+        z: 1.34348475933
+      orientation:
+        x: 0.6322816191011649
+        y: 0.3256828577950849
+        z: -0.6431780041221676
+        w: 0.2836770792620739
+    target_pose:
+      header:
+        stamp:
+          sec: 1796988755
+          nanosec: 886850492
+        frame_id: world_ned
+      pose:
+        position:
+          x: 1.56713402271
+          y: -1.40792906284
+          z: 1.34348475933
+        orientation:
+          x: 0.6322816191011649
+          y: 0.3256828577950849
+          z: -0.6431780041221676
+          w: 0.2836770792620739
+    left_pointing_axis:
+      x: 1.0
+      y: 0.0
+      z: 0.0
+    right_pointing_axis:
+      x: 1.0
+      y: 0.0
+      z: 0.0
+    roll_angle: 0.0
+    distance: 0.0
+    visible: true
+    locked: true
+    owner_id: 368708fbee624a82a70c4ddc2074b862
+    action_name: /girona500/manipulation/plan_cartesian_trajectory
+    goal_id:
+    - 64
+    - 60
+    - 48
+    - 228
+    - 194
+    - 208
+    - 75
+    - 124
+    - 139
+    - 77
+    - 195
+    - 61
+    - 74
+    - 143
+    - 13
+    - 168
+    status: Following action status
+  /girona500/bravo/controller/task_priority/tasks/ee_plan_relative_pose/state:
+    id: ee_plan_relative_pose
+    type: task_priority_kinematic_control/EndEffectorPlanRelativePoseTask
+    enabled: false
+    active: false
+    has_frame_pose: false
+    frame_id: ''
+    frame_pose:
+      position:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+    target:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    feedforward: []
+    error: []
+    velocity: []
