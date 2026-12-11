@@ -27,11 +27,11 @@ repositories:
   g1man:
     type: git
     url: git@github.com:slopezba/g1man.git
-    version: 998da099c6e36de5257a01e419eb67f33aa3f99f
+    version: 81652ad3fa6eae529490f1876f75e80041a3491c
   girona500_description:
     type: git
     url: https://github.com/slopezba/girona500_description.git
-    version: 3686d67c37197459d9ba8d7de6f5896d1bf90b7c
+    version: 39a6658fc04f46982ffa0931ab0017c02ced11ff
   girona500_stonefish:
     type: git
     url: https://github.com/inesperez03/girona500_stonefish.git
@@ -95,7 +95,7 @@ repositories:
   task_priority_kinematic_control:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control.git
-    version: 0f6919726e0fc083f3c78c41c9332f4c4b2be92f
+    version: 76f6c078e53c92095a5871f37e95d2452c79668a
   task_priority_kinematic_control_rqt:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
