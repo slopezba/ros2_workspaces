@@ -1,0 +1,14 @@
+name: facing_noroff_all       # same as the folder name
+objective: "Facing bench, all 40 start postures of both robots x stpik/ip/wt, RIGHT zip-tie offset OFF (left on). CIRTESUB: noRoff goal (0.10 m, right axis -z, run_facing.py --no-right-offset --right-axis-z -1 --distance 0.10). Girona: usual setup (--no-right-offset, 0.08 m, right +z). Check success(wt) >= success(ip) >= success(stpik) per posture."
+tag: "test/2026-12-13-01"
+success_criteria:
+  - "240 runs (2 robots x 40 postures x 3 modes) with summary.json"
+  - "live check per replica: use_left_offset=true, use_right_offset=false on the 4 Facing_* tasks"
+  - "real-time ratio recorded per env (rt_<robot>.jsonl); resources.csv"
+envs: 4                       # profile max_envs 4 (8 P-cores: controller + optimizer cores per replica)
+duration_min: 360             # upper bound; stopped by hand when every worker reports 'queue empty'
+base_domain_id: 77            # env i = replica i of the experiments/ scripts (domain 77+i)
+env_start_gap_s: 60
+processes:
+  - name: worker              # env 0,1 Girona; env 2,3 CIRTESUB; shared queue in the run folder
+    command: bash /home/cirtesu/Documents/claude-remote/ros2_workspaces/experiments/facing_noroff_all/worker.sh girona,girona,cirtesub,cirtesub
