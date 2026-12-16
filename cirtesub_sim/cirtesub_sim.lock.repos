@@ -30,7 +30,7 @@ repositories:
     version: 652e46a89aaa2e241258f163cc69f6b7fcdd4a47
   girona500_description:
     type: git
-    url: https://github.com/slopezba/girona500_description.git
+    url: https://github.com/sura-framework/girona500_description.git
     version: 95a34830e3af2db9783fdf75214f07ba8fb39b98
   girona500_stonefish:
     type: git
@@ -95,7 +95,7 @@ repositories:
   task_priority_kinematic_control:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control.git
-    version: 5a933049697ea36f878b757f25549e5eceda3fc4
+    version: 304809999e362bee5f57518494d06f1da3f4eac6
   task_priority_kinematic_control_rqt:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
