@@ -162,10 +162,18 @@ start() {
     replica_attempted=1
     cleanup || return $?
     STEP="start_cart"
+    export SURA_DISTURBANCE_ENABLED=1
     replica_attempted=1
     timeout --kill-after=30 1200 bash "${LOCAL_RECOVERY_START_CART:-$ROOT/cartesian_dt_16-04/start_cart.sh}" "$K" 150.0 60.0 || return $?
-    STEP="enable_disturbance"
-    timeout --kill-after=10 480 "$PYTHON" "$HERE/enable_disturbance.py" "$EXP_ENV_DIR/disturbance_controller.yaml" || return $?
+    STEP="check_disturbance (requires sura_bringup with SURA_DISTURBANCE_ENABLED support)"
+    local check_output status
+    check_output=$(timeout --kill-after=10 330 "$PYTHON" "$HERE/check_disturbance.py" 2>&1)
+    status=$?
+    if [ "$status" != 0 ]; then
+        STEP="$STEP: $check_output"
+        return "$status"
+    fi
+    printf '%s\n' "$check_output"
     STEP="replica health check"
     healthy || return $?
     STEP="start rt_monitor"

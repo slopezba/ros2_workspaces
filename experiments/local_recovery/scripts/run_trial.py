@@ -13,6 +13,7 @@ import time
 import traceback
 
 from common import write_json
+from check_disturbance import require_disturbance
 
 # Avoid shadowing Python's standard-library queue with the CLI script.
 if __name__ == "__main__" and sys.path[0] == str(Path(__file__).resolve().parent):
@@ -132,11 +133,7 @@ def run(key, root, report):
                 break
         else:
             raise RuntimeError("Live planner budgets changed during configure")
-        controller = n.create_client(GetParameters, bench.TPC + "/get_parameters")
-        enabled, kinematic = n.call(controller, GetParameters.Request(
-            names=["disturbance.enabled", "disturbance.kinematic"])).values
-        if not enabled.bool_value or kinematic.bool_value:
-            raise RuntimeError("Controller requires disturbance.enabled=true and disturbance.kinematic=false at startup")
+        require_disturbance(n, bench.TPC)
         qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         n.create_subscription(DisturbanceResult, bench.TPC + "/disturbance_result",
                               lambda m: results.append((time.time()-t0, m)), qos)
