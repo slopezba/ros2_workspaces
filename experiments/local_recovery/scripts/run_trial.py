@@ -10,6 +10,7 @@ import signal
 import subprocess
 import sys
 import time
+import traceback
 
 from common import write_json
 
@@ -87,6 +88,7 @@ def run(key, root, report):
     n = bench.TP("recovery_trial")
     recorder = None
     goal_handle = None
+    future = None
     armed = None
     feedback, results, visualizations = [], [], []
     t0 = time.time()
@@ -273,30 +275,45 @@ def run(key, root, report):
                 (f["t"] for f in feedback if f["stage"] in ("local_tracking", "tracking_pose")), None))))
         write_json(out/"diagnostics.json", diagnostics)
     finally:
-        if armed is not None and armed.accepted:
-            matching = [(t, m) for t, m in results if m.id == armed.id]
-            if matching:
-                report["disturbance_result"] = clean(dict(message_to_ordereddict(matching[-1][1])))
-                if matching[-1][1].infeasible:
-                    report["status"] = "infeasible"
-        write_json(out/"feedback.json", clean(feedback))
-        if goal_handle is not None:
-            goal_handle.cancel_goal_async()
-            n.spin_for(1.0)
-        if armed is not None and armed.accepted:
+        try:
+            if armed is not None and armed.accepted:
+                matching = [(t, m) for t, m in results if m.id == armed.id]
+                if matching:
+                    report["disturbance_result"] = clean(dict(message_to_ordereddict(matching[-1][1])))
+                    if matching[-1][1].infeasible:
+                        report["status"] = "infeasible"
+            write_json(out/"feedback.json", clean(feedback))
+        finally:
+            # Even a failed ROS cancellation must not leave the detached bag
+            # recorder alive after the worker's timeout.
             try:
-                n.call(injection, InjectDisturbance.Request(mode="cancel"))
-            except Exception:
-                pass
-        if recorder is not None and recorder.poll() is None:
-            os.killpg(recorder.pid, signal.SIGINT)
-            try:
-                recorder.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                os.killpg(recorder.pid, signal.SIGKILL)
-                recorder.wait()
-        n.destroy_node()
-        rclpy.shutdown()
+                if goal_handle is not None and goal_handle.accepted and (future is None or not future.done()):
+                    goal_handle.cancel_goal_async()
+                    n.spin_for(1.0)
+                if armed is not None and armed.accepted and not any(m.id == armed.id for _, m in results):
+                    n.call(injection, InjectDisturbance.Request(mode="cancel"))
+            except Exception as exc:
+                report["cleanup_error"] = str(exc)
+                report.setdefault("error", f"ROS cleanup failed: {exc}")
+                traceback.print_exc()
+            finally:
+                try:
+                    if recorder is not None and recorder.poll() is None:
+                        try:
+                            os.killpg(recorder.pid, signal.SIGINT)
+                            recorder.wait(timeout=30)
+                        except ProcessLookupError:
+                            recorder.wait()
+                        except subprocess.TimeoutExpired:
+                            try:
+                                os.killpg(recorder.pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            recorder.wait(timeout=10)
+                finally:
+                    n.destroy_node()
+                    if rclpy.ok():
+                        rclpy.shutdown()
     try:
         subprocess.run([sys.executable, str(scripts/"analyze.py"), "--results-dir", str(root/"results"),
                         "--bag-dir", str(root/"bags"), label], check=True, timeout=180)
@@ -332,6 +349,9 @@ def main():
         run(args.trial, args.run_dir, report)
     except Exception as exc:
         report["error"] = str(exc)
+        print(f"Trial {args.trial['label']} failed: {exc}", file=sys.stderr)
+        if not args.failure:
+            traceback.print_exc()
     finally:
         write_json(path, clean(report))
 

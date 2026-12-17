@@ -14,11 +14,24 @@ MANAGER = "/cirtesub/alpha/controller/controller_manager"
 
 
 def cli(*args):
-    return subprocess.check_output(["ros2", *args], text=True, timeout=60)
+    try:
+        return subprocess.check_output(["ros2", *args], text=True, timeout=60)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError(f"ROS command {args!r} failed: {exc}; stdout={exc.stdout!r}") from exc
+
+
+def boolean_parameter(name):
+    value = cli("param", "get", CONTROLLER, name).strip()
+    if value == "Boolean value is: True":
+        return True
+    if value == "Boolean value is: False":
+        return False
+    raise RuntimeError(f"Unexpected {name} response: {value!r}")
 
 
 def enabled():
-    return cli("param", "get", CONTROLLER, "disturbance.enabled").strip().endswith("True")
+    return (boolean_parameter("disturbance.enabled")
+            and not boolean_parameter("disturbance.kinematic"))
 
 
 def main():
@@ -41,7 +54,7 @@ def main():
     cli("run", "controller_manager", "spawner", "task_priority_controller", "-c", MANAGER,
         "--param-file", str(args.output), "--ros-args", "-r", "__ns:=/cirtesub/alpha/controller")
     if not enabled():
-        raise RuntimeError("Reloaded controller did not adopt disturbance.enabled")
+        raise RuntimeError("Reloaded controller did not adopt disturbance.enabled=true and disturbance.kinematic=false")
 
 
 if __name__ == "__main__":
