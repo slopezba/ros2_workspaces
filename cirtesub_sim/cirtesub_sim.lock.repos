@@ -27,7 +27,7 @@ repositories:
   g1man:
     type: git
     url: git@github.com:slopezba/g1man.git
-    version: 00459d4361448778ba1526fd303276f9c94005f2
+    version: 7406754f512be091ca93d42890940a655f1f1819
   girona500_description:
     type: git
     url: https://github.com/sura-framework/girona500_description.git
@@ -47,7 +47,7 @@ repositories:
   sura_bringup:
     type: git
     url: https://github.com/slopezba/sura_bringup.git
-    version: fb69fec9a15f2780d2455733bd7f765aa724d3d3
+    version: 802960e29a133ff03d94c0f6e7081ff1e8ed5aad
   sura_cameras:
     type: git
     url: https://github.com/slopezba/sura_cameras.git
