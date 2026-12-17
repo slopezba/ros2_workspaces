@@ -19,6 +19,8 @@ def operate(path, action, preset="smoke", line=None):
         def append(file, value):
             with file.open("a") as stream:
                 stream.write(value + "\n")
+        if action != "init" and not path.is_file():
+            raise FileNotFoundError(f"Queue has not been initialized: {path}")
         if action == "init":
             lines = [json.dumps(t, sort_keys=True) for t in trials(preset)]
             if path.exists() and read(path) != lines:

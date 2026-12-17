@@ -27,7 +27,7 @@ The launcher writes to ~/experiments_data/local_recovery/<run>/.
 - bags/<label>/ records all topics with the reference QoS settings.
 - env_0/ contains worker logs and rt.jsonl.
 
-A completed trial.json is immutable on resume. To resume an interrupted run with all workers stopped, use `python3 scripts/queue.py resume <run>/queue.txt` from this experiment directory, then run worker.sh with the original EXP_RUN_ID, EXP_ENV_DIR, ROS_DOMAIN_ID and sourced workspace environment. Failed trials are recorded and marked done. A restart can pick up abandoned claims.
+A completed trial.json is immutable on resume. To resume an interrupted run with all workers stopped, use `python3 scripts/queue.py resume <run>/queue.txt` from this experiment directory, then run worker.sh with the original EXP_RUN_ID, EXP_ENV_DIR, ROS_DOMAIN_ID and sourced workspace environment. Failed trials are recorded and marked done. If the first replica cannot start, the worker logs the failed step and exit status to worker.log, records the first claimed trial as failed, and exits nonzero. The remaining queue entries are available for a corrected run. ROS setup scripts run with nounset and errexit disabled. A restart can pick up abandoned claims.
 
 ## Analysis
 
