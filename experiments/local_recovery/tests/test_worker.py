@@ -36,7 +36,7 @@ def fake_worker(tmp_path):
     start = root / "start_cart.sh"
     executable(start, '#!/bin/bash\n'
                f'source {shlex.quote(str(scripts / "env.sh"))}\n'
-               'echo start >> "$TEST_EVENTS"\n'
+               'echo "start:$SURA_DISTURBANCE_ENABLED" >> "$TEST_EVENTS"\n'
                'exit "${TEST_START_STATUS:-0}"\n')
     executable(scripts / "stop_replica.sh", '#!/bin/bash\necho stop >> "$TEST_EVENTS"\n')
     executable(scripts / "check_replica.sh", '#!/bin/bash\necho "r$1 OK"\n')
@@ -47,7 +47,14 @@ def fake_worker(tmp_path):
     # Use the real queue and failure-recording entry point. Stub only ROS work.
     executable(bin_dir / "python3", f'''#!/bin/bash
 case "$1" in
-    */enable_disturbance.py) echo enable >> "$TEST_EVENTS"; exit 0 ;;
+    */check_disturbance.py)
+        echo check >> "$TEST_EVENTS"
+        if [ "${{TEST_FAIL_CHECK:-0}}" = 1 ]; then
+            echo "sura_bringup lacks SURA_DISTURBANCE_ENABLED support" >&2
+            exit 25
+        fi
+        exit 0 ;;
+    */enable_disturbance.py) echo unexpected_reload >> "$TEST_EVENTS"; exit 99 ;;
     */run_trial.py)
         if [[ " $* " != *" --failure "* ]]; then
             echo trial >> "$TEST_EVENTS"
@@ -65,6 +72,7 @@ exec {shlex.quote(sys.executable)} "$@"
                EXP_RUN_ID=str(run), EXP_ENV_DIR=str(env_dir), ROS_DOMAIN_ID="77",
                LOCAL_RECOVERY_CPUS="0", TEST_EVENTS=str(events))
     env.pop("AMENT_TRACE_SETUP_FILES", None)
+    env.pop("SURA_DISTURBANCE_ENABLED", None)
     # Leave only one real queue item outstanding, so the complete worker
     # lifecycle can be tested quickly without replacing the queue implementation.
     queue = run / "queue.txt"
@@ -86,7 +94,7 @@ def test_worker_sources_ros_without_nounset(fake_worker):
     completed = invoke(env)
     assert completed.returncode == 0, completed.stderr
     assert json.loads(result.read_text())["status"] == "success"
-    assert events.read_text().splitlines() == ["setup:", "stop", "setup:", "start", "enable", "trial", "stop"]
+    assert events.read_text().splitlines() == ["setup:", "stop", "setup:", "start:1", "check", "trial", "stop"]
     assert len(queue.with_suffix(".done").read_text().splitlines()) == 45
 
 
@@ -94,6 +102,7 @@ def test_worker_sources_ros_without_nounset(fake_worker):
     ("TEST_START_STATUS", 23, "start_cart"),
     ("TEST_FAIL_SOURCE", 19, "source"),
     ("TEST_FAIL_AFFINITY", 24, "CPU affinity check"),
+    ("TEST_FAIL_CHECK", 25, "check_disturbance"),
 ])
 def test_worker_startup_failure(fake_worker, failure, status, step):
     env, events, result, log, queue = fake_worker
@@ -103,8 +112,10 @@ def test_worker_startup_failure(fake_worker, failure, status, step):
     error = json.loads(result.read_text())["error"]
     assert step in error and f"exit {status}" in error
     assert error in log.read_text() and error in completed.stderr
+    if failure == "TEST_FAIL_CHECK":
+        assert "SURA_DISTURBANCE_ENABLED support" in error
     assert "trial" not in events.read_text().splitlines()
-    if failure != "TEST_START_STATUS":
+    if failure not in ("TEST_START_STATUS", "TEST_FAIL_CHECK"):
         assert "stop" not in events.read_text().splitlines()
     else:
         assert events.read_text().splitlines().count("stop") == 2
@@ -117,3 +128,13 @@ def test_missing_domain_is_reported(fake_worker):
     assert completed.returncode == 2
     assert "ROS_DOMAIN_ID" in completed.stderr and "exit 2" in log.read_text()
     assert not result.exists() and not events.exists()
+
+def test_worker_exports_flag_and_checks_without_reload(fake_worker):
+    env, events, result, _, _ = fake_worker
+    env["SURA_DISTURBANCE_ENABLED"] = "0"
+    completed = invoke(env)
+    assert completed.returncode == 0, completed.stderr
+    steps = events.read_text().splitlines()
+    assert steps.index("start:1") < steps.index("check") < steps.index("trial")
+    assert "unexpected_reload" not in steps
+    assert json.loads(result.read_text())["status"] == "success"
