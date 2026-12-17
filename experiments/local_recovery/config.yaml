@@ -1,0 +1,22 @@
+problem: P1
+problems:
+  P1: {hold: pn, task: right_pose, arm: alpha_right}
+  P2: {task: facing, supported: false}
+targets: [up35, up30, up25, up20, up15, up10, up05, up00, down05, down10, down15, down20, down25, down30, down35]
+plan_mode: wt
+planning_budget: 150.0
+wt_budget: 60.0
+s_star: [0.2, 0.4, 0.6, 0.8]
+families: [in_manifold, off_manifold, combined]
+tangent_norm: [0.025, 0.05, 0.1, 0.2]
+normal_norm: [0.025, 0.05, 0.1, 0.2]
+duration: 1.0
+seeds: [7, 8, 9]
+methods: [full, monotone, hold, stpik_nominal, slowed, stop_and_recover]
+method_parameters:
+  full: {progress_policy: full, baseline: none, explore: true}
+  monotone: {progress_policy: monotone, baseline: none, explore: true}
+  hold: {progress_policy: hold, baseline: none, explore: true}
+  stpik_nominal: {progress_policy: full, baseline: stpik_nominal, explore: false}
+  slowed: {progress_policy: full, baseline: slowed, explore: false, slowed.rate_scale: 0.5, slowed.error_threshold: 0.15}
+  stop_and_recover: {progress_policy: full, baseline: stop_and_recover, explore: false, stop_and_recover.nominal_tolerance: 0.15, stop_and_recover.operational_tolerance: 0.05}

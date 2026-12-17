@@ -1,0 +1,5 @@
+s_star: [0.4]
+tangent_norm: [0.05]
+normal_norm: [0.05]
+seeds: [7]
+methods: [full]
