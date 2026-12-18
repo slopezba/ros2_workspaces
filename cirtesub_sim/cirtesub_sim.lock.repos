@@ -27,7 +27,7 @@ repositories:
   g1man:
     type: git
     url: git@github.com:slopezba/g1man.git
-    version: 5165b4230223b0de82f72efb0bd778df046aab36
+    version: f7a82671c4dc0d66b44c44e5b600c51e6151684a
   girona500_description:
     type: git
     url: https://github.com/sura-framework/girona500_description.git
@@ -75,7 +75,7 @@ repositories:
   sura_manipulation_actions:
     type: git
     url: https://github.com/slopezba/sura_manipulation_actions.git
-    version: 93e2d296ed870a52e8deeec5f9397e81ba587d53
+    version: d90d497cd881fceb4296f8cee7cb3a31c35b636d
   sura_msgs:
     type: git
     url: https://github.com/inesperez03/sura_msgs.git
@@ -99,7 +99,7 @@ repositories:
   task_priority_kinematic_control_rqt:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
-    version: 2d1706874c2eddac28f1a185275ef50d8b3bff04
+    version: 706af65df420a31829621ae8ac31ab50194387fd
   task_priority_kinematic_control_web:
     type: git
     url: https://github.com/sura-framework/task_priority_kinematic_control_web.git
