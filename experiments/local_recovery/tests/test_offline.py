@@ -100,3 +100,27 @@ def test_relative_analysis_uses_displacement(tmp_path):
     assert len(rows) == 1
     assert float(rows[0]["achieved_tangent"]) == float(rows[0]["achieved_normal"]) == .05
     assert "1 errors" in (tmp_path/"analysis/SUMMARY.md").read_text()
+
+
+def test_relative_analysis_counts_partial_release_as_feasible(tmp_path):
+    import csv
+    for seed, reached in [(7, False), (8, True)]:
+        path = tmp_path/"results"/str(seed)/"trial.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(dict(parameters=dict(method="full", target="down10", family="combined",
+            seed=seed, s_star=.4, tangent_norm=.05, normal_norm=.05), status="success",
+            disturbance_result=dict(relative_to_current=True, reference_reached=reached,
+                                    applied_tangent_norm=.05, applied_normal_norm=.05,
+                                    achieved_tangent_norm=.0 if not reached else .05,
+                                    achieved_normal_norm=.02 if not reached else .05))))
+    analyze(tmp_path)
+    with (tmp_path/"analysis/recoverability.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 2
+    partial = next(r for r in rows if r["seed"] == "7")
+    assert float(partial["achieved_tangent"]) == 0.0
+    assert float(partial["achieved_normal"]) == .02
+    assert partial["reference_reached"] == "False"
+    summary = (tmp_path/"analysis/SUMMARY.md").read_text()
+    assert "2/2" in summary
+    assert "1/2 (50.0%)" in summary
