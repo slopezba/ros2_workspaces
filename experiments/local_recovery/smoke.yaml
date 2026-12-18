@@ -1,5 +1,6 @@
 s_star: [0.4]
-# Scaled displacement norms relative to the measured state at injection.
+# Requested scaled displacement norms after pre-capture settling.
+# Tracking timeout can yield a smaller realised amplitude (achieved_* in the result).
 tangent_norm: [0.05]
 normal_norm: [0.05]
 seeds: [7]

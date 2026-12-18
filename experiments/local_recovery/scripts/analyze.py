@@ -51,6 +51,14 @@ def bootstrap(rows, value=lambda row: row["status"] == "success"):
     return f"[{estimates[25]:.3f}, {estimates[974]:.3f}]"
 
 
+def realised_norm(row, component):
+    achieved = row.get(f"disturbance_result.achieved_{component}_norm")
+    if achieved is not None:
+        return achieved
+    prefix = "applied_" if row.get("disturbance_result.relative_to_current") else ""
+    return row.get(f"disturbance_result.{prefix}{component}_norm")
+
+
 def analyze(root):
     root = Path(root)
     rows = [flatten(json.loads(p.read_text())) for p in sorted(root.glob("results/*/trial.json"))]
@@ -63,8 +71,14 @@ def analyze(root):
         group = groups[tuple(row.get(k) for k in ("method", "family", "target"))]
         if row["status"] not in ("infeasible", "error"):
             group.append(row)
+    reached = [r["disturbance_result.reference_reached"] for r in valid
+               if r.get("disturbance_result.relative_to_current")
+               and not r.get("disturbance_result.canceled")
+               and isinstance(r.get("disturbance_result.reference_reached"), bool)]
+    unreached = f"{reached.count(False)}/{len(reached)} ({reached.count(False)/len(reached):.1%})" if reached else "NA"
     lines = ["# Recovery summary", "", f"{len(rows)} trials, {sum(r['status'] == 'infeasible' for r in rows)} infeasible, "
              f"{sum(r['status'] == 'error' for r in rows)} errors.", "",
+             f"Reference not reached among feasible relative trials with recorded status: {unreached}.", "",
              "| Method | Family | Target | Successes / feasible | Rate |", "|---|---|---|---|---|"]
     for key, group in sorted(groups.items()):
         n = sum(r["status"] == "success" for r in group)
@@ -83,10 +97,9 @@ def analyze(root):
                                                   for other in recovered)]
         for method, row in group.items():
             map_rows.append(dict(zip(PAIR_FIELDS, key), method=method, success=row["status"]=="success",
-                achieved_tangent=row.get("disturbance_result.applied_tangent_norm"
-                    if row.get("disturbance_result.relative_to_current") else "disturbance_result.tangent_norm"),
-                achieved_normal=row.get("disturbance_result.applied_normal_norm"
-                    if row.get("disturbance_result.relative_to_current") else "disturbance_result.normal_norm"),
+                achieved_tangent=realised_norm(row, "tangent"),
+                achieved_normal=realised_norm(row, "normal"),
+                reference_reached=row.get("disturbance_result.reference_reached"),
                 smallest_actions=";".join(sorted(minimal))))
     write_csv(output/"recoverability.csv", map_rows)
     lines += ["", "## Paired tests", ""]
