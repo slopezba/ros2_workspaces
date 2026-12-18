@@ -1,4 +1,5 @@
 s_star: [0.4]
+# Scaled displacement norms relative to the measured state at injection.
 tangent_norm: [0.05]
 normal_norm: [0.05]
 seeds: [7]

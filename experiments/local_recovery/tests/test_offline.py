@@ -12,7 +12,7 @@ spec = importlib.util.spec_from_file_location("recovery_queue", SCRIPTS/"queue.p
 queue = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(queue)
 from analyze import analyze
-from run_trial import metrics
+from run_trial import metrics, analyze_reference
 sys.path.remove(str(SCRIPTS))
 
 
@@ -66,3 +66,37 @@ def test_trace():
     result = metrics(trace, 1, [])
     assert result["time_to_recover"] == 2
     assert abs(result["progress_lost"]-.1) < 1e-9
+
+
+def test_reference_metrics_summary_compatibility(tmp_path, monkeypatch):
+    out = tmp_path/"results"/"trial"
+    out.mkdir(parents=True)
+    summary = out/"summary.json"
+    summary.write_text(json.dumps({"feedback": [{"stage": "tracking_pose"}, {"proposal": {"cost": 1}}]}))
+    report = {}
+
+    def analyzer(*args, **kwargs):
+        feedback = json.loads(summary.read_text())["feedback"]
+        assert feedback == [{"stage": "tracking_pose", "proposal": None}, {"proposal": {"cost": 1}}]
+        raise subprocess.CalledProcessError(1, args[0])
+
+    monkeypatch.setattr(subprocess, "run", analyzer)
+    analyze_reference(tmp_path, tmp_path, "trial", report)
+    assert "metric_error" in report
+
+
+def test_relative_analysis_uses_displacement(tmp_path):
+    import csv
+    for label, status in [("applied", "success"), ("missing", "error")]:
+        path = tmp_path/"results"/label/"trial.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(dict(parameters=dict(method="full", target="down10", family="combined",
+            seed=7, s_star=.4, tangent_norm=.05, normal_norm=.05), status=status,
+            disturbance_result=dict(relative_to_current=True, tangent_norm=.063, normal_norm=.088,
+                                    applied_tangent_norm=.05, applied_normal_norm=.05))))
+    analyze(tmp_path)
+    with (tmp_path/"analysis/recoverability.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 1
+    assert float(rows[0]["achieved_tangent"]) == float(rows[0]["achieved_normal"]) == .05
+    assert "1 errors" in (tmp_path/"analysis/SUMMARY.md").read_text()

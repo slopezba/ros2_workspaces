@@ -57,13 +57,14 @@ def analyze(root):
     output = root/"analysis"
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output/"trials.csv", rows)
-    valid = [r for r in rows if r["status"] != "infeasible"]
+    valid = [r for r in rows if r["status"] not in ("infeasible", "error")]
     groups = defaultdict(list)
     for row in rows:
         group = groups[tuple(row.get(k) for k in ("method", "family", "target"))]
-        if row["status"] != "infeasible":
+        if row["status"] not in ("infeasible", "error"):
             group.append(row)
-    lines = ["# Recovery summary", "", f"{len(rows)} trials, {len(rows)-len(valid)} infeasible.", "",
+    lines = ["# Recovery summary", "", f"{len(rows)} trials, {sum(r['status'] == 'infeasible' for r in rows)} infeasible, "
+             f"{sum(r['status'] == 'error' for r in rows)} errors.", "",
              "| Method | Family | Target | Successes / feasible | Rate |", "|---|---|---|---|---|"]
     for key, group in sorted(groups.items()):
         n = sum(r["status"] == "success" for r in group)
@@ -82,8 +83,10 @@ def analyze(root):
                                                   for other in recovered)]
         for method, row in group.items():
             map_rows.append(dict(zip(PAIR_FIELDS, key), method=method, success=row["status"]=="success",
-                achieved_tangent=row.get("disturbance_result.tangent_norm"),
-                achieved_normal=row.get("disturbance_result.normal_norm"),
+                achieved_tangent=row.get("disturbance_result.applied_tangent_norm"
+                    if row.get("disturbance_result.relative_to_current") else "disturbance_result.tangent_norm"),
+                achieved_normal=row.get("disturbance_result.applied_normal_norm"
+                    if row.get("disturbance_result.relative_to_current") else "disturbance_result.normal_norm"),
                 smallest_actions=";".join(sorted(minimal))))
     write_csv(output/"recoverability.csv", map_rows)
     lines += ["", "## Paired tests", ""]
