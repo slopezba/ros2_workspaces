@@ -203,7 +203,8 @@ def run(key, root, report):
         report["planning_wall_seconds"] = time.time()-t0
         injection = n.create_client(InjectDisturbance, bench.TPC + "/inject_disturbance")
         req = InjectDisturbance.Request(mode=key["family"], tangent_norm=key["tangent_norm"],
-            normal_norm=key["normal_norm"], duration=key["duration"], trigger_progress=key["s_star"], seed=key["seed"])
+            normal_norm=key["normal_norm"], duration=key["duration"], trigger_progress=key["s_star"],
+            seed=key["seed"], relative_to_current=True)
         armed = n.call(injection, req)
         if not armed.accepted:
             raise RuntimeError(armed.message)
@@ -240,7 +241,8 @@ def run(key, root, report):
                 n.spin_for(0.1)
                 matching = [(t, m) for t, m in results if m.id == armed.id]
         if not matching:
-            raise RuntimeError("No matching disturbance result")
+            report["status"] = "error"
+            raise RuntimeError(f"No matching disturbance result: {result.message}")
         disturbance_time, disturbance = matching[-1]
         report["disturbance_result"] = clean(dict(message_to_ordereddict(disturbance)))
         report["status"] = "infeasible" if disturbance.infeasible else (
@@ -288,7 +290,7 @@ def run(key, root, report):
                     goal_handle.cancel_goal_async()
                     n.spin_for(1.0)
                 if armed is not None and armed.accepted and not any(m.id == armed.id for _, m in results):
-                    n.call(injection, InjectDisturbance.Request(mode="cancel"))
+                    n.call(injection, InjectDisturbance.Request(mode="cancel", relative_to_current=True))
             except Exception as exc:
                 report["cleanup_error"] = str(exc)
                 report.setdefault("error", f"ROS cleanup failed: {exc}")
@@ -311,7 +313,16 @@ def run(key, root, report):
                     n.destroy_node()
                     if rclpy.ok():
                         rclpy.shutdown()
+    analyze_reference(scripts, root, label, report)
+
+
+def analyze_reference(scripts, root, label, report):
+    out = root / "results" / label
     try:
+        summary = json.loads((out/"summary.json").read_text())
+        for entry in summary["feedback"]:
+            entry.setdefault("proposal", None)
+        write_json(out/"summary.json", summary)
         subprocess.run([sys.executable, str(scripts/"analyze.py"), "--results-dir", str(root/"results"),
                         "--bag-dir", str(root/"bags"), label], check=True, timeout=180)
         reference = json.loads((out/"metrics.json").read_text())

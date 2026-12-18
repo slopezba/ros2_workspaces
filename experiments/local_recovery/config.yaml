@@ -8,6 +8,7 @@ planning_budget: 150.0
 wt_budget: 60.0
 s_star: [0.2, 0.4, 0.6, 0.8]
 families: [in_manifold, off_manifold, combined]
+# Scaled displacement norms relative to the measured state at injection.
 tangent_norm: [0.025, 0.05, 0.1, 0.2]
 normal_norm: [0.025, 0.05, 0.1, 0.2]
 duration: 1.0
