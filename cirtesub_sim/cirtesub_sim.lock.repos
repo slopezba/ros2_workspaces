@@ -75,7 +75,7 @@ repositories:
   sura_manipulation_actions:
     type: git
     url: https://github.com/slopezba/sura_manipulation_actions.git
-    version: 9bfea184b1054145b0aa24f93491ab8415ad0b58
+    version: d66fa12e4be1441f6d51f46041acc333e9b57ebe
   sura_msgs:
     type: git
     url: https://github.com/inesperez03/sura_msgs.git
@@ -95,7 +95,7 @@ repositories:
   task_priority_kinematic_control:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control.git
-    version: 3f625089e080eb88434cc26cbf0db1c76a4b55e1
+    version: 1cb190f5aa96f49c26330c2aa9699511856b14ee
   task_priority_kinematic_control_rqt:
     type: git
     url: https://github.com/slopezba/task_priority_kinematic_control_rqt.git
