@@ -1,4 +1,5 @@
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -11,8 +12,8 @@ import importlib.util
 spec = importlib.util.spec_from_file_location("recovery_queue", SCRIPTS/"queue.py")
 queue = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(queue)
-from analyze import analyze
-from run_trial import metrics, analyze_reference
+from analyze import analyze, ACTION_SETS
+from run_trial import metrics, analyze_reference, prediction_diagnostics, record_disturbance
 sys.path.remove(str(SCRIPTS))
 
 
@@ -36,6 +37,12 @@ def test_dry_run(tmp_path):
     entries = list(trials("smoke"))
     assert [r["family"] for r in entries[:3]] == ["in_manifold", "off_manifold", "combined"]
     assert len({r["target"] for r in entries[:3]}) == 1
+
+
+def test_nominal_wt_method():
+    key = next(entry for entry in trials("full") if entry["method"] == "nominal_wt")
+    assert key["method_parameters"] == dict(progress_policy="full", baseline="nominal_wt", explore=False)
+    assert ACTION_SETS["nominal_wt"] == set()
 
 
 def test_analysis(tmp_path):
@@ -128,3 +135,45 @@ def test_relative_analysis_counts_partial_release_as_feasible(tmp_path):
     with (tmp_path/"analysis/trials.csv").open() as stream:
         trials = list(csv.DictReader(stream))
     assert float(next(r for r in trials if r["seed"] == "7")["disturbance_result.plan_seconds"]) == 2.4
+
+
+def test_prediction_feedback_diagnostics_without_selected_strategy():
+    def feedback(t, disturbance_id, first, last, strategy=None, outcome=0, compute=None):
+        return dict(t=t, stage="local_diagnostics", progress=.4, tip_error=[],
+                    message=json.dumps(dict(time=t, s=.4, disturbance_id=disturbance_id,
+                        mode="recovery", selected_strategy=strategy, outcome=outcome,
+                        first=first, last=last, compute_seconds=compute)))
+
+    initial = dict(e_h_norm=.08, e_g_norm=.25, rho=None)
+    operational = dict(e_h_norm=.05, e_g_norm=.2)
+    recovered = dict(e_h_norm=.02, e_g_norm=.15)
+    terminal = dict(e_h_norm=.01, e_g_norm=.10)
+    stream = [feedback(1, 0, terminal, terminal, "nominal"),
+              feedback(3, 7, None, None, outcome=None),
+              feedback(4, 7, initial, initial, "nominal", compute=.2),
+              feedback(5, 7, operational, operational, outcome=1, compute=.8),
+              feedback(6, 8, terminal, terminal, "nominal"),
+              feedback(7, 7, recovered, terminal, "nominal", compute=.3),
+              feedback(8, 7, None, None, outcome=None),
+              dict(t=9, stage="local_diagnostics", progress=.4, message="invalid JSON", tip_error=[])]
+    diagnostics = prediction_diagnostics(stream, 3, 7)
+    assert [d["t"] for d in diagnostics] == [3, 4, 5, 7, 8]
+    result = metrics(stream, 3, diagnostics)
+    assert math.isclose(result["e_g_rms"], math.sqrt((.25**2 + .2**2 + .15**2)/3))
+    assert result["t_operational_recovery"] == 2
+    assert result["t_nominal_recovery"] == 4
+    assert result["first_diagnostics"] == initial
+    assert result["last_diagnostics"] == terminal
+    assert math.isclose(result["local_compute_seconds"], 1.3)
+
+
+def test_prediction_feedback_receipt_order_and_plan_seconds():
+    sample = dict(e_h_norm=.01, e_g_norm=.1)
+    feedback = [dict(t=2.9, stage="local_diagnostics", progress=.4, tip_error=[],
+                     message=json.dumps(dict(disturbance_id=7, first=sample, last=sample)))]
+    diagnostics = prediction_diagnostics(feedback, 3, 7)
+    result = metrics(feedback, 3, diagnostics)
+    assert result["t_operational_recovery"] == result["t_nominal_recovery"] == 0
+    report = {"plan_seconds": None}
+    record_disturbance(report, {"plan_seconds": 1.25, "achieved_tangent_norm": .05})
+    assert report["plan_seconds"] == report["disturbance_result"]["plan_seconds"] == 1.25

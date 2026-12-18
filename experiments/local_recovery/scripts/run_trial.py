@@ -26,7 +26,35 @@ def rms(values):
     return math.sqrt(sum(x*x for x in values)/len(values)) if values else None
 
 
-def metrics(feedback, disturbance_time, diagnostics):
+def prediction_diagnostics(feedback, disturbance_time, disturbance_id=None):
+    """Collect completed prediction attempts belonging to this disturbance."""
+    diagnostics = []
+    for entry in feedback:
+        if entry["stage"] != "local_diagnostics":
+            continue
+        try:
+            sample = json.loads(entry["message"])
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(sample, dict) or "first" not in sample or "last" not in sample:
+            continue
+        if disturbance_id is not None and "disturbance_id" in sample:
+            if sample["disturbance_id"] != disturbance_id:
+                continue
+        elif disturbance_time is None or entry["t"] < disturbance_time:
+            continue
+        # ROS action feedback and disturbance results arrive on different topics.
+        # The disturbance ID identifies the prediction epoch even if receipts reorder.
+        sample["t"] = entry["t"]
+        diagnostics.append(clean(sample))
+    return diagnostics
+
+
+def finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def metrics(feedback, disturbance_time, diagnostics, operational_tolerance=0.05, nominal_tolerance=0.15):
     tracking = [f for f in feedback if f["stage"] in ("local_tracking", "tracking_pose")]
     local = [f for f in feedback if f["stage"].startswith("local_")]
     progress = [f["progress"] for f in tracking]
@@ -34,23 +62,29 @@ def metrics(feedback, disturbance_time, diagnostics):
     rejoin = next((f["t"] for f in local if disturbance_time is not None
                    and f["t"] >= disturbance_time and f["stage"] == "local_rejoined"), None)
     errors = [math.sqrt(sum(x*x for x in f["tip_error"][:3])) for f in tracking]
-    eg = [d["first"]["e_g_norm"] for d in diagnostics if d["first"].get("e_g_norm") is not None]
-    compute = [float(m.group(1)) for f in local if (m := re.search(r"compute_s=([0-9.eE+-]+)", f["message"]))]
+    def available(sample):
+        return isinstance(sample, dict) and any(finite_number(value) for value in sample.values())
+    first = [d for d in diagnostics if available(d.get("first"))]
+    last = [d for d in diagnostics if available(d.get("last"))]
+    eg = [d["first"]["e_g_norm"] for d in first if finite_number(d["first"].get("e_g_norm"))]
+    compute = [d["compute_seconds"] for d in diagnostics if finite_number(d.get("compute_seconds"))]
+    if not compute:
+        compute = [float(m.group(1)) for f in local if (m := re.search(r"compute_s=([0-9.eE+-]+)", f["message"]))]
     def time_within(field, tolerance):
-        for d in diagnostics:
+        for d in first:
             value = d["first"].get(field)
-            if disturbance_time is not None and d["t"] >= disturbance_time and value is not None and value <= tolerance:
-                return d["t"] - disturbance_time
+            if disturbance_time is not None and finite_number(value) and value <= tolerance:
+                return max(0.0, d["t"] - disturbance_time)
         return None
-    return dict(t_operational_recovery=time_within("e_h_norm", 0.05),
-                t_nominal_recovery=time_within("e_g_norm", 0.15),
+    return dict(t_operational_recovery=time_within("e_h_norm", operational_tolerance),
+                t_nominal_recovery=time_within("e_g_norm", nominal_tolerance),
                 time_to_recover=None if rejoin is None else rejoin-disturbance_time,
                 cartesian_rms_m=rms(errors), cartesian_max_m=max(errors, default=None),
                 e_g_rms=rms(eg), recovery_activations=sum(f["stage"] == "local_mode_recovery" for f in local),
                 progress_lost=lost, local_compute_seconds=sum(compute) if compute else None,
                 joint_displacement=None, t_nominal=None,
-                first_diagnostics=diagnostics[0]["first"] if diagnostics else None,
-                last_diagnostics=diagnostics[-1]["last"] if diagnostics else None)
+                first_diagnostics=first[0]["first"] if first else None,
+                last_diagnostics=last[-1]["last"] if last else None)
 
 
 def clean(value):
@@ -61,6 +95,11 @@ def clean(value):
     if isinstance(value, (list, tuple)):
         return [clean(v) for v in value]
     return value
+
+
+def record_disturbance(report, disturbance):
+    report["disturbance_result"] = clean(dict(disturbance))
+    report["plan_seconds"] = report["disturbance_result"].get("plan_seconds")
 
 
 def run(key, root, report):
@@ -92,6 +131,10 @@ def run(key, root, report):
     future = None
     armed = None
     feedback, results, visualizations = [], [], []
+    diagnostics = None
+    method = key["method_parameters"]
+    tolerances = dict(operational_tolerance=method.get("stop_and_recover.operational_tolerance", 0.05),
+                      nominal_tolerance=method.get("stop_and_recover.nominal_tolerance", 0.15))
     t0 = time.time()
     try:
         hierarchy = bench.configure(n, "left_position_norm")
@@ -245,25 +288,28 @@ def run(key, root, report):
             raise RuntimeError(f"No matching disturbance result: {result.message}")
         disturbance_time, disturbance = matching[-1]
         # Keep the complete result, including planned and achieved norms, settling, planning time and release status.
-        report["disturbance_result"] = clean(dict(message_to_ordereddict(disturbance)))
+        record_disturbance(report, message_to_ordereddict(disturbance))
         report["status"] = "infeasible" if disturbance.infeasible else (
             "success" if result.success and not disturbance.canceled else "failure")
         nominal = bench.nominal_from_result(result)
         if nominal:
             report["nominal_digest"] = hashlib.sha256(json.dumps(nominal, sort_keys=True).encode()).hexdigest()
-        diagnostics = []
-        for f in feedback:
-            match = re.search(r"selected_strategy=(\S+).*? cost=([0-9.eE+-]+)", f["message"])
-            if not match or f["t"] < disturbance_time:
-                continue
-            candidates = [(abs(t-f["t"]), c) for t, v in visualizations if abs(t-f["t"]) < 2
-                          for c in v.explored_paths if c.strategy == match[1]
-                          and math.isclose(c.cost, float(match[2]), rel_tol=1e-5)]
-            if candidates:
-                c = min(candidates, key=lambda x: x[0])[1]
-                diagnostics.append(dict(t=f["t"], first=clean(dict(message_to_ordereddict(c.first_diagnostics))),
-                                        last=clean(dict(message_to_ordereddict(c.last_diagnostics)))))
-        report.update(metrics(feedback, disturbance_time, diagnostics))
+        diagnostics = prediction_diagnostics(feedback, disturbance_time, armed.id)
+        # Older controllers only expose diagnostics through candidate visualization.
+        if not diagnostics:
+            for f in feedback:
+                match = re.search(r"selected_strategy=(\S+).*? cost=([0-9.eE+-]+)", f["message"])
+                if not match or f["t"] < disturbance_time:
+                    continue
+                candidates = [(abs(t-f["t"]), c) for t, v in visualizations if abs(t-f["t"]) < 2
+                              for c in v.explored_paths if c.strategy == match[1]
+                              and math.isclose(c.cost, float(match[2]), rel_tol=1e-5)]
+                if candidates:
+                    c = min(candidates, key=lambda x: x[0])[1]
+                    diagnostics.append(dict(t=f["t"], first=clean(dict(message_to_ordereddict(c.first_diagnostics))),
+                                            last=clean(dict(message_to_ordereddict(c.last_diagnostics)))))
+        report.update(metrics(feedback, disturbance_time, diagnostics, **tolerances))
+        write_json(out/"diagnostics.json", diagnostics)
         if nominal:
             report["t_nominal"] = nominal["joint_points"][-1]["t"]
         end = {side: [x.tolist() for x in n.pose(tool)] for side, tool in
@@ -273,15 +319,19 @@ def run(key, root, report):
             start=start, end=end, result=dict(success=result.success, message=result.message),
             feedback=feedback, nominal=nominal, t_tracking_start=next(
                 (f["t"] for f in feedback if f["stage"] in ("local_tracking", "tracking_pose")), None))))
-        write_json(out/"diagnostics.json", diagnostics)
     finally:
         try:
             if armed is not None and armed.accepted:
                 matching = [(t, m) for t, m in results if m.id == armed.id]
                 if matching:
-                    report["disturbance_result"] = clean(dict(message_to_ordereddict(matching[-1][1])))
+                    record_disturbance(report, message_to_ordereddict(matching[-1][1]))
                     if matching[-1][1].infeasible:
                         report["status"] = "infeasible"
+                if diagnostics is None:
+                    disturbance_time = matching[-1][0] if matching else None
+                    diagnostics = prediction_diagnostics(feedback, disturbance_time, armed.id)
+                    report.update(metrics(feedback, disturbance_time, diagnostics, **tolerances))
+                    write_json(out/"diagnostics.json", diagnostics)
             write_json(out/"feedback.json", clean(feedback))
         finally:
             # Even a failed ROS cancellation must not leave the detached bag
@@ -348,7 +398,7 @@ def main():
     if path.exists():
         return
     report = dict(parameters=args.trial, status="failure", plan_success=False, execution_success=False,
-                  disturbance_result=None, t_total=None, **metrics([], None, []))
+                  disturbance_result=None, plan_seconds=None, t_total=None, **metrics([], None, []))
     report["recovery_activations"] = None
     report["progress_lost"] = None
     try:

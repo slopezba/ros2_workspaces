@@ -16,7 +16,7 @@ if __name__ == "__main__" and sys.path[0] == str(Path(__file__).resolve().parent
 PAIR_FIELDS = ("problem", "target", "family", "s_star", "tangent_norm", "normal_norm", "seed")
 CONTINUOUS = ("time_to_recover", "t_operational_recovery", "t_nominal_recovery", "t_total", "t_nominal", "cartesian_rms_m", "cartesian_max_m",
               "e_g_rms", "recovery_activations", "joint_displacement", "progress_lost", "local_compute_seconds")
-ACTION_SETS = {"stpik_nominal": set(), "slowed": {"slow"}, "stop_and_recover": {"hold"},
+ACTION_SETS = {"nominal_wt": set(), "slowed": {"slow"}, "stop_and_recover": {"hold"},
                "hold": {"hold", "search"}, "monotone": {"hold", "search", "advance"},
                "full": {"hold", "search", "advance", "retreat"}}
 
