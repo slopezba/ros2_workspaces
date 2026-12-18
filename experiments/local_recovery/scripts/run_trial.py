@@ -244,7 +244,7 @@ def run(key, root, report):
             report["status"] = "error"
             raise RuntimeError(f"No matching disturbance result: {result.message}")
         disturbance_time, disturbance = matching[-1]
-        # Keep the complete result, including planned and achieved norms, settling and release status.
+        # Keep the complete result, including planned and achieved norms, settling, planning time and release status.
         report["disturbance_result"] = clean(dict(message_to_ordereddict(disturbance)))
         report["status"] = "infeasible" if disturbance.infeasible else (
             "success" if result.success and not disturbance.canceled else "failure")

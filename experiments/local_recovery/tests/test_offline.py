@@ -112,7 +112,8 @@ def test_relative_analysis_counts_partial_release_as_feasible(tmp_path):
             disturbance_result=dict(relative_to_current=True, reference_reached=reached,
                                     applied_tangent_norm=.05, applied_normal_norm=.05,
                                     achieved_tangent_norm=.0 if not reached else .05,
-                                    achieved_normal_norm=.02 if not reached else .05))))
+                                    achieved_normal_norm=.02 if not reached else .05,
+                                    plan_seconds=2.4 if not reached else .1))))
     analyze(tmp_path)
     with (tmp_path/"analysis/recoverability.csv").open() as stream:
         rows = list(csv.DictReader(stream))
@@ -124,3 +125,6 @@ def test_relative_analysis_counts_partial_release_as_feasible(tmp_path):
     summary = (tmp_path/"analysis/SUMMARY.md").read_text()
     assert "2/2" in summary
     assert "1/2 (50.0%)" in summary
+    with (tmp_path/"analysis/trials.csv").open() as stream:
+        trials = list(csv.DictReader(stream))
+    assert float(next(r for r in trials if r["seed"] == "7")["disturbance_result.plan_seconds"]) == 2.4
